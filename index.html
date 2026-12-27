@@ -1,9 +1,32 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#0a0d12"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css">
 <title>Vraj Bharambe — penetration tester and red team operator</title>
 <meta name="description" content="Vraj Bharambe is a penetration tester and red team operator with 4+ years in VAPT and red teaming, and the author of open-source security tools.">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="xray" aria-hidden="true">
+<div class="grid"></div>
+<div class="box" data-t="reflected param — rendered without output encoding" data-anchor=".hero" data-dyp="30" style="left:5%;width:min(560px,56%);height:108px"></div>
+<div class="box amber" data-t="form POST /contact — no anti-CSRF token" data-anchor=".hero" data-dyp="70" style="left:5%;width:300px;height:48px"></div>
+<div class="req" data-anchor=".hero" data-dyp="18" style="right:5%">
+<span class="k">GET</span> /?q=<span class="pay">'"&gt;&lt;svg/onload=alert(1)&gt;</span><br>
+<span class="k">Host:</span> target.example<br>
+<span class="k">Set-Cookie:</span> sid=… <b>// no HttpOnly, no Secure</b><br>
+<span class="k">Content-Security-Policy:</span> <b>absent</b><br>
+<span class="k">X-Frame-Options:</span> <b>absent</b>
+</div>
+<div class="find r" data-anchor="#experience" data-dy="64"><span class="t">verbose error — stack trace on 500</span><span class="d">/search leaks framework, version and server path</span></div>
+<div class="find l amber" data-anchor="#experience" data-dy="236"><span class="t">Server: Apache/2.4.29</span><span class="d">version disclosed in the response banner</span></div>
+<div class="find r" data-anchor="#toolkit" data-dy="60"><span class="t">jQuery 1.12.4 — CVE-2020-11022</span><span class="d">DOM-based XSS through the .html() sink</span></div>
+<div class="find l amber" data-anchor="#toolkit" data-dy="210"><span class="t">3 JS libraries outdated</span><span class="d">two carry known CVEs — the kind jsinv flags</span></div>
+<div class="find l" data-anchor="#tools" data-dy="70"><span class="t">open redirect</span><span class="d">/r?to=//evil.example — destination not allow-listed</span></div>
+<div class="find r" data-anchor="#tools" data-dy="300"><span class="t">IDOR</span><span class="d">/api/user/{id} returns another tenant's records</span></div>
+<div class="find r amber" data-anchor="#certs" data-dy="60"><span class="t">missing header — HSTS</span><span class="d">Strict-Transport-Security not set</span></div>
+<div class="find l info" data-anchor="#education" data-dy="54"><span class="t">directory listing enabled</span><span class="d">/assets/ — index of files exposed</span></div>
+<div class="find r" data-anchor="#contact" data-dy="60"><span class="t">contact form — no rate limit</span><span class="d">no CAPTCHA, submissions unthrottled</span></div>
+<div class="find l info" data-anchor="#contact" data-dy="176"><span class="t">email auth</span><span class="d">SPF pass · DMARC p=none (spoofable)</span></div>
+</div>
+<div class="lens hide" aria-hidden="true"></div>
 <header class="top"><div class="wrap"><a class="brand" href="https://vrajbharambe.in/">vrajbharambe.in</a><nav><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#tools">Tools</a><a href="#certs">Certs</a><a href="#contact">Contact</a></nav></div></header>
 <main id="main">
 <section class="hero">
@@ -25,19 +48,6 @@
 </ul>
 <p class="hint"><span class="dot"></span>Move your cursor across the page to inspect it — this is how I read a target.</p>
 </div>
-<div class="xray" aria-hidden="true">
-<div class="grid"></div>
-<div class="box" data-t="reflected param — rendered without output encoding" style="left:5%;top:33%;width:min(620px,58%);height:122px"></div>
-<div class="box amber" data-t="form POST /contact — no anti-CSRF token" style="left:5%;top:70%;width:300px;height:50px"></div>
-<div class="req" style="right:5%;top:27%">
-<span class="k">GET</span> /?q=<span class="pay">'"&gt;&lt;svg/onload=alert(1)&gt;</span><br>
-<span class="k">Host:</span> target.example<br>
-<span class="k">Set-Cookie:</span> sid=… <b>// no HttpOnly, no Secure</b><br>
-<span class="k">Content-Security-Policy:</span> <b>absent</b><br>
-<span class="k">X-Frame-Options:</span> <b>absent</b>
-</div>
-</div>
-<div class="lens hide" aria-hidden="true"></div>
 </section>
 
 <section id="experience"><div class="wrap">
@@ -151,48 +161,7 @@
 <p class="addr">contact@vrajbharambe.in</p>
 </div></section>
 </main>
-<script>
-/* Inspector: a lens follows the cursor and reveals the pentester's x-ray view under the hero. */
-(function(){
- var hero=document.querySelector('.hero'); if(!hero) return;
- var xray=hero.querySelector('.xray'), lens=document.querySelector('.lens');
- var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
- function pos(cx,cy){var r=hero.getBoundingClientRect();
-  hero.style.setProperty('--x',(cx-r.left)+'px');hero.style.setProperty('--y',(cy-r.top)+'px');
-  if(lens){lens.style.left=cx+'px';lens.style.top=cy+'px';}}
- if(rm){xray.style.webkitMaskImage='none';xray.style.maskImage='none';xray.style.opacity='.85';if(lens)lens.remove();return;}
- if(fine){
-  hero.addEventListener('pointermove',function(e){pos(e.clientX,e.clientY);lens.classList.remove('hide');});
-  hero.addEventListener('pointerleave',function(){lens.classList.add('hide');
-   hero.style.setProperty('--x','-700px');hero.style.setProperty('--y','-700px');});
- }else{ // touch: lens follows the finger, and idle-sweeps so the reveal is discoverable
-  if(lens)lens.remove(); var t=0,sweep=true;
-  (function anim(){if(!sweep)return;var r=hero.getBoundingClientRect();t+=0.013;
-   pos(r.left+r.width*(0.45+0.32*Math.sin(t)),r.top+r.height*(0.5+0.18*Math.cos(t*1.25)));
-   requestAnimationFrame(anim);})();
-  hero.addEventListener('touchmove',function(e){sweep=false;var tp=e.touches[0];pos(tp.clientX,tp.clientY);},{passive:true});
- }
-})();
-/* Engagement: scrolling the tools section climbs the access ladder. */
-(function(){
- var secs=[].slice.call(document.querySelectorAll('#tools .estage')); if(!secs.length) return;
- var rungs=[].slice.call(document.querySelectorAll('#tools .rung'));
- var badge=document.querySelector('#tools .badge'), fill=document.querySelector('#tools .tmeter i');
- var labels=['recon','foothold · web shell','root'], cur=-1, ticking=false;
- function apply(n){if(n===cur)return;cur=n;
-  rungs.forEach(function(r,i){r.classList.toggle('lit',i<=n);});
-  if(badge){badge.textContent=labels[n];badge.classList.toggle('max',n===secs.length-1);}
-  if(fill)fill.style.width=((n+1)/secs.length*100)+'%';}
- function scan(){ // among stages on screen, pick the one nearest the viewport centre
-  var cy=innerHeight/2,best=-1,bd=1e9;
-  secs.forEach(function(s,i){var r=s.getBoundingClientRect();
-   if(r.bottom>0&&r.top<innerHeight){var d=Math.abs((r.top+r.bottom)/2-cy);if(d<bd){bd=d;best=i;}}});
-  if(best>=0)apply(best);}
- function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){scan();ticking=false;});}
- addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);scan();
-})();
-</script>
+<script src="app.js" defer></script>
 <footer><div class="wrap">
 <div class="names"><a href="https://vrajbharambe.in/">Vraj Bharambe</a><a href="https://jsinv.vrajbharambe.in/">jsinv</a><a href="https://aix-audit.vrajbharambe.in/">AIX_Audit</a><a href="https://github.com/Vraj-Bharambe/Pentest-LLM">Pentest-LLM</a><a href="https://github.com/Vraj-Bharambe">GitHub</a></div>
 <p>Authorized testing only — use these tools on systems you own or are permitted to test.</p>
