@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css">
+<title>Vraj Bharambe — penetration tester and red team operator</title>
+<meta name="description" content="Vraj Bharambe is a penetration tester and red team operator with 4+ years in VAPT and red teaming, and the author of open-source security tools.">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="https://vrajbharambe.in/">vrajbharambe.in</a><nav><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#tools">Tools</a><a href="#certs">Certs</a><a href="#contact">Contact</a></nav></div></header>
+<main id="main">
+<section class="hero">
+<div class="wrap hwrap" data-enter>
+<p class="ey"><b>//</b> Penetration tester · Red team operator</p>
+<h1>Vraj Bharambe</h1>
+<p class="lead">I run offensive security engagements, finding and proving the weak points in web, mobile and internal systems before an attacker does. When the right tool doesn't exist, I build it.</p>
+<div class="btns"><a class="btn solid" href="#experience">Experience</a><a class="btn ghost" href="https://github.com/Vraj-Bharambe">GitHub <span class="ar">↗</span></a></div>
+<ul class="herolinks">
+<li><a href="https://in.linkedin.com/in/vrajbharambe">LinkedIn <span class="ar">↗</span></a></li>
+<li><a href="mailto:contact@vrajbharambe.in">contact@vrajbharambe.in</a></li>
+<li><a href="https://github.com/Vraj-Bharambe">GitHub <span class="ar">↗</span></a></li>
+</ul>
+<ul class="stats">
+<li><span class="big">4+ yrs</span><span class="lab">VAPT &amp; red team</span></li>
+<li><span class="big">Fortune 500 &amp; India 500</span><span class="lab">enterprise clients</span></li>
+<li><span class="big">3</span><span class="lab">open-source tools</span></li>
+<li><span class="big">4</span><span class="lab">industry certifications</span></li>
+</ul>
+<p class="hint"><span class="dot"></span>Move your cursor across the page to inspect it — this is how I read a target.</p>
+</div>
+<div class="xray" aria-hidden="true">
+<div class="grid"></div>
+<div class="box" data-t="reflected param — rendered without output encoding" style="left:5%;top:33%;width:min(620px,58%);height:122px"></div>
+<div class="box amber" data-t="form POST /contact — no anti-CSRF token" style="left:5%;top:70%;width:300px;height:50px"></div>
+<div class="req" style="right:5%;top:27%">
+<span class="k">GET</span> /?q=<span class="pay">'"&gt;&lt;svg/onload=alert(1)&gt;</span><br>
+<span class="k">Host:</span> target.example<br>
+<span class="k">Set-Cookie:</span> sid=… <b>// no HttpOnly, no Secure</b><br>
+<span class="k">Content-Security-Policy:</span> <b>absent</b><br>
+<span class="k">X-Frame-Options:</span> <b>absent</b>
+</div>
+</div>
+<div class="lens hide" aria-hidden="true"></div>
+</section>
+
+<section id="experience"><div class="wrap">
+<div class="shead"><span class="n">01</span><h2>Experience</h2></div>
+<div class="role">
+<div class="rh"><h3>Assistant Manager, Cyber &amp; IT Risk <span class="co">· Grant Thornton Bharat</span></h3><span class="when">Jun 2024 — present</span></div>
+<p>Lead end-to-end VAPT and red team engagements for market-leading enterprises — including Fortune Global 500 and Fortune India 500 organisations across telecom, banking and financial services, healthcare, pharmaceuticals and manufacturing — owning scoping, testing, triage and reporting.</p>
+<ul class="areas">
+<li><span class="k">Web</span><span class="v">Web application testing end to end, from recon through manual exploitation to reporting.</span></li>
+<li><span class="k">API</span><span class="v">REST, SOAP and GraphQL testing for authentication, access-control and business-logic flaws.</span></li>
+<li><span class="k">Mobile</span><span class="v">Android and iOS application testing, including SSL-pinning bypass and local storage.</span></li>
+<li><span class="k">Red team</span><span class="v">Active Directory operations, working privilege-escalation paths from low-privilege access within rules of engagement.</span></li>
+<li><span class="k">AI / LLM</span><span class="v">Testing AI and LLM applications, including prompt injection and the surfaces that models expose.</span></li>
+</ul>
+<ul class="more"><li>Secure CI/CD pipelines and triage SAST and SCA findings with Checkmarx, Coverity and Black Duck.</li></ul>
+</div>
+<div class="role">
+<div class="rh"><h3>Cyber Security Analyst <span class="co">· Innefu Labs</span></h3><span class="when">Nov 2022 — May 2024</span></div>
+<ul class="more">
+<li>Delivered web and API VAPT for multiple clients, pairing automated scanning with manual exploitation.</li>
+<li>Mapped organisation-wide attack surfaces through reconnaissance ahead of each engagement.</li>
+<li>Designed and ran phishing simulations to measure staff susceptibility to social engineering.</li>
+<li>Ran post-exploitation with C2 frameworks after initial compromise to meet red team objectives.</li>
+</ul>
+</div>
+</div></section>
+
+<section id="toolkit"><div class="wrap">
+<div class="shead"><span class="n">02</span><h2>Toolkit</h2></div>
+<div class="kits">
+<div class="kit"><h3>C2 &amp; post-exploitation</h3><div class="chips"><span class="chip">Havoc</span><span class="chip">Cobalt Strike</span><span class="chip">Metasploit</span></div></div>
+<div class="kit"><h3>Active Directory</h3><div class="chips"><span class="chip">BloodHound</span><span class="chip">SharpHound</span><span class="chip">Rubeus</span><span class="chip">Certipy</span><span class="chip">Impacket</span><span class="chip">NetExec</span><span class="chip">Kerbrute</span><span class="chip">Mimikatz</span><span class="chip">Responder</span></div></div>
+<div class="kit"><h3>Web &amp; API</h3><div class="chips"><span class="chip">Burp Suite Pro</span><span class="chip">Postman</span><span class="chip">Bruno</span><span class="chip">Nuclei</span><span class="chip">Nessus</span><span class="chip">sqlmap</span><span class="chip">Amass</span><span class="chip">XSStrike</span><span class="chip">sslscan</span><span class="chip">SSTImap</span><span class="chip">NoSQLi</span><span class="chip">Katana</span><span class="chip">Naabu</span></div></div>
+<div class="kit"><h3>Mobile</h3><div class="chips"><span class="chip">Frida</span><span class="chip">Objection</span><span class="chip">MobSF</span><span class="chip">jadx</span><span class="chip">Apktool</span></div></div>
+<div class="kit"><h3>DevSecOps</h3><div class="chips"><span class="chip">Checkmarx</span><span class="chip">Coverity</span><span class="chip">Black Duck</span></div></div>
+</div></div></section>
+
+<section id="tools"><div class="wrap">
+<div class="shead"><span class="n">03</span><h2>Tools I've built</h2></div>
+<p class="tlead">Each tool exists because I needed it on a real engagement. Scroll through an attack and see where each one does its work — the panel tracks the access it buys you.</p>
+<div class="eng">
+<div class="story">
+<section class="estage" data-i="0">
+<p class="st"><b>Recon</b> · map the attack surface</p>
+<p class="tag jsinv">jsinv</p>
+<h3>Client-side library &amp; CVE scanner</h3>
+<p>Before you touch anything, you need to know what the app is built from. jsinv finds every JavaScript library on a web app, its exact version and the CVEs that apply — in the browser, in Burp Suite Professional or on the command line.</p>
+<div class="btns"><a class="btn solid" href="https://jsinv.vrajbharambe.in/">Open page</a><a class="btn ghost" href="https://github.com/Vraj-Bharambe/jsinv">GitHub <span class="ar">↗</span></a></div>
+<div class="evis"><img src="img/browser-detail.png" width="1520" height="702" alt="jsinv listing vulnerable libraries with their versions, CVEs and the version that fixes each one"></div>
+</section>
+<section class="estage" data-i="1">
+<p class="st"><b>Initial access</b> · find and prove the way in</p>
+<p class="tag llm">Pentest-LLM</p>
+<h3>An AI-driven pentest agent</h3>
+<p>Recon turns up a weak input; now you have to prove it's exploitable. Pentest-LLM is a pentesting agent you drive with the AI of your choice — or run on its own — to find and prove real bugs on live targets. SQL injection and XSS today, with a full pentest suite on the way.</p>
+<div class="btns"><a class="btn solid" href="https://github.com/Vraj-Bharambe/Pentest-LLM">GitHub <span class="ar">↗</span></a></div>
+<p class="soon">Its own page lands once the tool is finished.</p>
+<div class="evis"><pre tabindex="0"><i># point the agent at an authorised target</i>
+<b>$</b> sqli-agent "https://target.example/item?id=1*" --yes
+
+<i># or plug it into the AI you already use</i>
+<b>$</b> xss-agent --url "https://app.example.com/search" --authorized</pre></div>
+</section>
+<section class="estage" data-i="2">
+<p class="st"><b>Privilege escalation</b> · from a user account to root</p>
+<p class="tag aix">AIX_Audit</p>
+<h3>IBM AIX security assessment</h3>
+<p>You've landed on a box as an ordinary user. AIX_Audit is two ksh scripts that run with no root needed: one checks the host against the CIS benchmark, the other proves which weaknesses could actually lead to root — real local-privilege-escalation paths, not a checklist.</p>
+<div class="btns"><a class="btn solid" href="https://aix-audit.vrajbharambe.in/">Open page</a><a class="btn ghost" href="https://github.com/Vraj-Bharambe/AIX_Audit">GitHub <span class="ar">↗</span></a></div>
+<div class="evis"><pre tabindex="0"><b>$</b> ksh aix_audit.ksh       <i># read-only CIS audit</i>
+<b>$</b> ksh aix_pentest.ksh -R  <i># recon only</i>
+<b>$</b> ksh aix_pentest.ksh -C  <i># known AIX CVEs</i>
+<b>$</b> ksh aix_pentest.ksh     <i># prove a path to root</i></pre></div>
+</section>
+</div>
+<aside class="thud" aria-hidden="true">
+<div class="cap">ACCESS LEVEL</div>
+<div class="badge">recon</div>
+<div class="ladder">
+<div class="rung" data-r="0"><i></i><span>recon · attack surface</span></div>
+<div class="rung" data-r="1"><i></i><span>foothold · web shell</span></div>
+<div class="rung top" data-r="2"><i></i><span>root · system owned</span></div>
+</div>
+<div class="tmeter"><i></i></div>
+</aside>
+</div>
+</div></section>
+
+<section id="certs"><div class="wrap">
+<div class="shead"><span class="n">04</span><h2>Certifications</h2></div>
+<div class="rows">
+<div class="r"><div><h3>CRTO — Certified Red Team Operator</h3><div class="d">Zero-Point Security</div></div><span class="m">Feb 2025</span></div>
+<div class="r"><div><h3>eWPTX v2 — Web App Penetration Tester eXtreme</h3><div class="d">INE Security</div></div><span class="m">Sep 2024</span></div>
+<div class="r"><div><h3>eJPT — Junior Penetration Tester</h3><div class="d">INE Security</div></div><span class="m">Oct 2023</span></div>
+<div class="r"><div><h3>CEH Practical</h3><div class="d">EC-Council</div></div><span class="m">Nov 2022</span></div>
+</div></div></section>
+
+<section id="education"><div class="wrap">
+<div class="shead"><span class="n">05</span><h2>Education</h2></div>
+<div class="rows"><div class="r"><div><h3>B.E., Information Technology</h3><div class="d">Gujarat Technological University, Vadodara · CGPA 8.26 / 10</div></div><span class="m">2018 — 2022</span></div></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="shead"><span class="n">06</span><h2>Contact</h2></div>
+<p class="lead" style="max-width:40ch">Based in New Delhi, India, working with clients across industries.</p>
+<ul class="contact">
+<li><a href="mailto:contact@vrajbharambe.in">Email <span class="ar">↗</span></a></li>
+<li><a href="https://in.linkedin.com/in/vrajbharambe">LinkedIn <span class="ar">↗</span></a></li>
+<li><a href="https://github.com/Vraj-Bharambe">GitHub <span class="ar">↗</span></a></li>
+</ul>
+<p class="addr">contact@vrajbharambe.in</p>
+</div></section>
+</main>
+<script>
+/* Inspector: a lens follows the cursor and reveals the pentester's x-ray view under the hero. */
+(function(){
+ var hero=document.querySelector('.hero'); if(!hero) return;
+ var xray=hero.querySelector('.xray'), lens=document.querySelector('.lens');
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ function pos(cx,cy){var r=hero.getBoundingClientRect();
+  hero.style.setProperty('--x',(cx-r.left)+'px');hero.style.setProperty('--y',(cy-r.top)+'px');
+  if(lens){lens.style.left=cx+'px';lens.style.top=cy+'px';}}
+ if(rm){xray.style.webkitMaskImage='none';xray.style.maskImage='none';xray.style.opacity='.85';if(lens)lens.remove();return;}
+ if(fine){
+  hero.addEventListener('pointermove',function(e){pos(e.clientX,e.clientY);lens.classList.remove('hide');});
+  hero.addEventListener('pointerleave',function(){lens.classList.add('hide');
+   hero.style.setProperty('--x','-700px');hero.style.setProperty('--y','-700px');});
+ }else{ // touch: lens follows the finger, and idle-sweeps so the reveal is discoverable
+  if(lens)lens.remove(); var t=0,sweep=true;
+  (function anim(){if(!sweep)return;var r=hero.getBoundingClientRect();t+=0.013;
+   pos(r.left+r.width*(0.45+0.32*Math.sin(t)),r.top+r.height*(0.5+0.18*Math.cos(t*1.25)));
+   requestAnimationFrame(anim);})();
+  hero.addEventListener('touchmove',function(e){sweep=false;var tp=e.touches[0];pos(tp.clientX,tp.clientY);},{passive:true});
+ }
+})();
+/* Engagement: scrolling the tools section climbs the access ladder. */
+(function(){
+ var secs=[].slice.call(document.querySelectorAll('#tools .estage')); if(!secs.length) return;
+ var rungs=[].slice.call(document.querySelectorAll('#tools .rung'));
+ var badge=document.querySelector('#tools .badge'), fill=document.querySelector('#tools .tmeter i');
+ var labels=['recon','foothold · web shell','root'], cur=-1, ticking=false;
+ function apply(n){if(n===cur)return;cur=n;
+  rungs.forEach(function(r,i){r.classList.toggle('lit',i<=n);});
+  if(badge){badge.textContent=labels[n];badge.classList.toggle('max',n===secs.length-1);}
+  if(fill)fill.style.width=((n+1)/secs.length*100)+'%';}
+ function scan(){ // among stages on screen, pick the one nearest the viewport centre
+  var cy=innerHeight/2,best=-1,bd=1e9;
+  secs.forEach(function(s,i){var r=s.getBoundingClientRect();
+   if(r.bottom>0&&r.top<innerHeight){var d=Math.abs((r.top+r.bottom)/2-cy);if(d<bd){bd=d;best=i;}}});
+  if(best>=0)apply(best);}
+ function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){scan();ticking=false;});}
+ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);scan();
+})();
+</script>
+<footer><div class="wrap">
+<div class="names"><a href="https://vrajbharambe.in/">Vraj Bharambe</a><a href="https://jsinv.vrajbharambe.in/">jsinv</a><a href="https://aix-audit.vrajbharambe.in/">AIX_Audit</a><a href="https://github.com/Vraj-Bharambe/Pentest-LLM">Pentest-LLM</a><a href="https://github.com/Vraj-Bharambe">GitHub</a></div>
+<p>Authorized testing only — use these tools on systems you own or are permitted to test.</p>
+</div></footer>
+
+</body></html>
